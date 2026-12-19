@@ -22,6 +22,8 @@ uv run main2  # gamma=8 백테스트 그래프
 uv run main3  # gamma 5, 8, 10의 백테스트 그래프 비교
 ```
 
+<img width="1200" height="800" alt="Figure_1" src="https://github.com/user-attachments/assets/a0f9dcf4-d4de-4dc1-a943-8851535dde25" />
+
 ## 참고
 
 - 주간 최적화는 해당 주 시작 시점 이전의 데이터만 사용합니다.
