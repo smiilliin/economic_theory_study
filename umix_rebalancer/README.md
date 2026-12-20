@@ -1,4 +1,4 @@
-# Rebalancer utility experiments
+# umix-rebalancer
 
 The current study compares multi-week CRRA and log-utility portfolio objectives.
 
