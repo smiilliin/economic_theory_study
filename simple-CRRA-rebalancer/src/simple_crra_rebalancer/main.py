@@ -250,12 +250,13 @@ def main3():
 def main4():
     portfolio_weights = pd.Series(
         {
-            "V": 32.28,
-            "KO": 15.66,
-            "TMO": 1.73,
-            "KMI": 27.89,
-            "LIN": 2.80,
-            "BOXX": 19.63,
+            "V": 38.29,
+            "KO": 17.47,
+            "MMM": 2.00,
+            "TMO": 1.19,
+            "KMI": 32.78,
+            "LIN": 2.93,
+            "BOXX": 5.35,
         },
         dtype=float,
     )
