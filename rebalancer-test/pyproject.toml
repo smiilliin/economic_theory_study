@@ -1,0 +1,23 @@
+[project]
+name = "rebalancer-test"
+version = "0.1.0"
+description = "Walk-forward utility objective comparison for portfolio rebalancing"
+readme = "README.md"
+authors = [{ name = "Lee Ji Hwan", email = "smiilliin00@gmail.com" }]
+license = { text = "MIT" }
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11",
+    "numpy>=2.5",
+    "pandas>=3.0",
+    "yfinance>=1.4",
+]
+
+[project.scripts]
+main0 = "rebalancer_test.main:main0"
+main1 = "rebalancer_test.main:main1"
+main2 = "rebalancer_test.main:main2"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
