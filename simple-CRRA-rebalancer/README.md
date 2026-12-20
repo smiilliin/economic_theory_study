@@ -20,7 +20,10 @@ uv run main0  # gamma=8의 주간 weight와 Kalman-filtered weight 출력
 uv run main1  # gamma 1~10 백테스트 지표 및 최신 weight 비교
 uv run main2  # gamma=8 백테스트 그래프
 uv run main3  # gamma 5, 8, 10의 백테스트 그래프 비교
+uv run main4  # 입력 포트폴리오와 gamma=8 백테스트 비교
 ```
+
+`main4`는 V, KO, TMO, KMI, LIN, BOXX의 입력 비중을 매주 리밸런싱하는 포트폴리오와 gamma=8 CRRA 백테스트를 같은 기간 기준으로 비교합니다.
 
 <img width="1200" height="800" alt="Figure_1" src="https://github.com/user-attachments/assets/a0f9dcf4-d4de-4dc1-a943-8851535dde25" />
 

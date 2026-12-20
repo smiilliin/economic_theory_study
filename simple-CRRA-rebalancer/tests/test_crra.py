@@ -127,6 +127,68 @@ class WeeklyWeightTests(unittest.TestCase):
 
         self.assertEqual(gamma_values, [5.0, 8.0, 10.0])
 
+    def test_main4_compares_provided_portfolio_with_gamma_8(self):
+        tickers = ["V", "KO", "TMO", "KMI", "LIN", "BOXX"]
+        index = pd.bdate_range("2026-01-05", periods=25)
+        prices = {
+            ticker: pd.Series(
+                100 * (1 + 0.001 * (asset_index + 1)) ** np.arange(len(index)),
+                index=index,
+            )
+            for asset_index, ticker in enumerate(tickers)
+        }
+        gamma_values = []
+        applied_weights = []
+        weekly_backtest = main_module._get_weekly_portfolio_returns
+
+        class FakeStockCache:
+            def __init__(self, ticker, period, interval):
+                self.data = pd.DataFrame({"Close": prices[ticker]})
+
+        def capture_backtest_weights(returns, weekly_weights):
+            applied_weights.append(weekly_weights.copy())
+            return weekly_backtest(returns, weekly_weights)
+
+        def fake_weekly_weights(returns, gamma, n_simulations, random_seed):
+            gamma_values.append(gamma)
+            periods = returns.index.to_period("W-SUN").unique()[1:]
+            observations = pd.DataFrame(0.0, index=periods, columns=tickers)
+            observations[tickers[0]] = 1.0
+            return observations
+
+        def check_plot():
+            axes = main_module.plt.gcf().axes
+            self.assertEqual(len(axes[0].lines), 2)
+            self.assertEqual(len(axes[1].lines), 2)
+
+        try:
+            with (
+                patch.object(main_module, "StockCache", FakeStockCache),
+                patch.object(
+                    main_module,
+                    "get_weekly_weights",
+                    side_effect=fake_weekly_weights,
+                ),
+                patch.object(
+                    main_module,
+                    "_get_weekly_portfolio_returns",
+                    side_effect=capture_backtest_weights,
+                ),
+                patch.object(main_module.plt, "show", side_effect=check_plot),
+            ):
+                main_module.main4()
+        finally:
+            main_module.plt.close("all")
+
+        self.assertEqual(gamma_values, [8.0])
+        self.assertEqual(list(applied_weights[1].columns), tickers)
+        expected_weights = np.array([32.28, 15.66, 1.73, 27.89, 2.80, 19.63])
+        expected_weights /= expected_weights.sum()
+        np.testing.assert_allclose(
+            applied_weights[1].to_numpy(),
+            np.tile(expected_weights, (len(applied_weights[1]), 1)),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
