@@ -5,8 +5,9 @@ description = "Walk-forward utility objective comparison for portfolio rebalanci
 readme = "README.md"
 authors = [{ name = "Lee Ji Hwan", email = "smiilliin00@gmail.com" }]
 license = { text = "MIT" }
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = [
+    "hmmlearn>=0.3.3",
     "matplotlib>=3.11",
     "numpy>=2.5",
     "pandas>=3.0",
@@ -14,9 +15,6 @@ dependencies = [
 ]
 
 [project.scripts]
-main0 = "umix_rebalancer.main:main0"
-main1 = "umix_rebalancer.main:main1"
-main2 = "umix_rebalancer.main:main2"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]

@@ -1,0 +1,2 @@
+,evaluation_start,evaluation_end,alpha_updates,alpha_switches,alpha_mean,alpha_std,alpha_min,alpha_max,rolling_turnover_mean,rolling_turnover_median,evaluation_start_date
+0,2012-02-21,2026-12-22,165,99,0.6230967741935484,0.36273716779034026,0.0,1.0,0.26636809701351044,0.24849614926202607,2012-02-21
