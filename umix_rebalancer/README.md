@@ -16,9 +16,11 @@ Experiment 05는 UMIX 효용 선택으로 원시 목표 비중을 산출하고 �
 따라서 연구의 대표 모델은 다음과 같이 정의한다.
 
 - `M7_Exp09_M2_Fixed_eta_0.10`: Experiment 05의 rolling UMIX 목표 비중에 Experiment 09 M2의 고정 η=0.10을 적용하는 연구 비교군.
-- 매 리밸런싱 시점의 원시 UMIX 선택 비중을 \(w_t^{UMIX}\), 직전 보유 비중을 \(w_t^{current}\)라 하면:
+- 매 리밸런싱 시점의 원시 UMIX 선택 비중을 `w_umix`, 직전 보유 비중을 `w_current`라 하면:
 
-  \[ w_t^{M7}=(1-0.10)w_t^{current}+0.10w_t^{UMIX}. \]
+  ```text
+  w_M7 = 0.90 * w_current + 0.10 * w_umix
+  ```
 
 - 초기 현금 상태에서 첫 투자 시점은 기존 Experiment 05 모델들과 동일하게 최초 목표 포트폴리오에 진입한다. 이후 리밸런싱부터 10% 부분 조정을 적용한다.
 - 거래비용, 자산 수익률에 따른 비중 drift, 평가 기간 및 시나리오 생성은 Experiment 05의 기존 공통 규칙을 유지한다.
@@ -39,14 +41,14 @@ Experiment 05는 UMIX 효용 선택으로 원시 목표 비중을 산출하고 �
 
 Partial adjustment는 현재 보유 비중에서 목표 비중으로 한 번에 이동하지 않고 일부만 이동한다.
 
-\[
- w_t^{\text{new}}=(1-\eta)w_t^{\text{current}}+\eta w_t^{\text{target}},
- \qquad 0\leq\eta\leq1.
-\]
+```text
+w_new = (1 - eta) * w_current + eta * w_target
+0 <= eta <= 1
+```
 
-- \(\eta=1\): 목표 비중으로 전량 조정
-- \(\eta=0.25\): 목표 비중과의 차이 중 25%만 조정
-- \(\eta=0.10\): 목표 비중과의 차이 중 10%만 조정
+- `eta = 1`: 목표 비중으로 전량 조정
+- `eta = 0.25`: 목표 비중과의 차이 중 25%만 조정
+- `eta = 0.10`: 목표 비중과의 차이 중 10%만 조정
 
 No-trade region은 목표 비중과 현재 비중 사이의 거리가 임계값 이하라면 거래하지 않고, 임계값을 초과한 부분만 조정하는 방식이다. 이번 실험에서는 비중 차이의 총변동거리(total variation)를 기준으로 거래 여부를 결정한다.
 
@@ -102,20 +104,20 @@ Experiment 09는 목표 비중을 새로 최적화하는 실험이 아니다. Ex
 
 | 모델 | 실행 규칙 | 목적 |
 |---|---|---|
-| M0 Full Adjustment | \(\eta=1.00\) | 목표 비중을 전부 따라가는 기준선 |
-| M1 Fixed Partial Adjustment | \(\eta=0.25\) | 중간 수준의 부분 조정 기준선 |
-| M2 Fixed Partial Adjustment | \(\eta=0.10\) | 낮은 turnover의 핵심 비교 기준선 |
-| M3 Fixed No-Trade | 사전 지정 \(\delta=0.01\) | 고정 임계값 방식의 성능 확인 |
-| M4 Turnover-Matched No-Trade | 학습 구간에서 M2의 turnover에 맞춰 \(\delta\)를 보정 | No-trade 규칙의 추가 효과 검증 |
+| M0 Full Adjustment | `eta=1.00` | 목표 비중을 전부 따라가는 기준선 |
+| M1 Fixed Partial Adjustment | `eta=0.25` | 중간 수준의 부분 조정 기준선 |
+| M2 Fixed Partial Adjustment | `eta=0.10` | 낮은 turnover의 핵심 비교 기준선 |
+| M3 Fixed No-Trade | 사전 지정 `delta=0.01` | 고정 임계값 방식의 성능 확인 |
+| M4 Turnover-Matched No-Trade | 학습 구간에서 M2의 turnover에 맞춰 `delta`를 보정 | No-trade 규칙의 추가 효과 검증 |
 
-M4의 임계값은 수익률을 최대화하도록 선택하지 않는다. 각 학습 구간에서 M2(\(\eta=0.10\))의 평균 one-way turnover를 재현하도록 보정한다. 따라서 M4와 M2의 비교는 거래량 차이로 인한 효과를 줄이고, 실행 규칙의 차이를 살펴보려는 설계다.
+M4의 임계값은 수익률을 최대화하도록 선택하지 않는다. 각 학습 구간에서 M2(`eta=0.10`)의 평균 one-way turnover를 재현하도록 보정한다. 따라서 M4와 M2의 비교는 거래량 차이로 인한 효과를 줄이고, 실행 규칙의 차이를 살펴보려는 설계다.
 
 ### 3.2 Walk-forward 검증
 
 - 학습 구간: 756 거래일
 - 테스트 구간: 126 거래일
 - 검증 폴드: 24개
-- 각 폴드에서 학습 구간으로 \(\delta\)를 보정한 뒤, 다음 테스트 구간에 적용
+- 각 폴드에서 학습 구간으로 `delta`를 보정한 뒤, 다음 테스트 구간에 적용
 - OOS 전체 구간은 2015-02-23부터 2026-12-21까지이며, 저장된 fold 표 기준 2,977 거래일
 
 각 테스트 구간의 임계값은 해당 테스트 구간의 미래 수익률을 사용하지 않고 직전 학습 구간에서만 선택한다. 테스트 구간이 끝나면 다음 학습 창으로 이동해 다시 보정한다.
@@ -131,10 +133,9 @@ M4의 임계값은 수익률을 최대화하도록 선택하지 않는다. 각 �
 1. 주간 리밸런싱 시점에 목표 비중을 적용한다.
 2. one-way turnover는 다음과 같이 계산한다.
 
-   \[
-   TO_t=\frac12\sum_i|w_{i,t}^{new}-w_{i,t}^{current}|.
-   \]
-
+   ```text
+   TO_t = 0.5 * sum_i(abs(w_new[i,t] - w_current[i,t]))
+   ```
 3. 리밸런싱 시점에 거래비용을 한 번 차감한다.
 4. 주간 블록 안에서는 자산 수익률에 따라 보유 비중이 자연스럽게 drift한다.
 5. OOS 시작 시점의 초기 자본은 현금으로 두어 모든 정책이 동일한 초기 상태에서 출발한다.
@@ -145,7 +146,7 @@ M4의 임계값은 수익률을 최대화하도록 선택하지 않는다. 각 �
 
 10 bps에서 M4와 M2의 일별 수익률을 날짜별로 짝지어 로그수익률 차이를 계산하고, moving-block bootstrap으로 불확실성을 평가했다.
 
-- 비교: M4 Turnover-Matched No-Trade − M2 Fixed \(\eta=0.10\)
+- 비교: M4 Turnover-Matched No-Trade − M2 Fixed `eta=0.10`
 - 블록 길이: 10, 20, 40 거래일
 - 반복 횟수: 각 블록 길이별 5,000회
 - 관심 값: 연율화 로그수익률 차이, 95% 신뢰구간, 차이가 양수일 확률
@@ -158,7 +159,7 @@ M4의 임계값은 수익률을 최대화하도록 선택하지 않는다. 각 �
 
 ### 4.1 핵심 결과: 거래비용 10 bps
 
-| 지표 | M2 Fixed \(\eta=0.10\) | M4 Turnover-Matched No-Trade |
+| 지표 | M2 Fixed `eta=0.10` | M4 Turnover-Matched No-Trade |
 |---|---:|---:|
 | CAGR | **11.42%** | 10.93% |
 | Sharpe (무위험수익률 0 가정) | **0.771** | 0.752 |
@@ -175,7 +176,7 @@ CAGR과 Sharpe는 M2가 더 높았다. M4는 연율화 변동성과 CVaR에서 �
 
 ### 4.2 거래비용 민감도: CAGR
 
-| 거래비용 | M2 Fixed \(\eta=0.10\) | M4 Turnover-Matched No-Trade |
+| 거래비용 | M2 Fixed `eta=0.10` | M4 Turnover-Matched No-Trade |
 |---:|---:|---:|
 | 0 bps | 11.57% | 11.10% |
 | 5 bps | 11.49% | 11.01% |
@@ -213,7 +214,7 @@ CAGR과 Sharpe는 M2가 더 높았다. M4는 연율화 변동성과 CVaR에서 �
 
 ### 결론 1 — 작은 고정 eta만으로도 거래량을 크게 줄일 수 있다
 
-M0의 평균 one-way turnover는 27.07%였지만, M2(\(\eta=0.10\))는 2.68%였다. 목표 비중으로 전량 이동하는 방식보다 거래량을 크게 낮추면서도 이번 OOS 구간에서 더 높은 CAGR과 Sharpe를 기록했다.
+M0의 평균 one-way turnover는 27.07%였지만, M2(`eta=0.10`)는 2.68%였다. 목표 비중으로 전량 이동하는 방식보다 거래량을 크게 낮추면서도 이번 OOS 구간에서 더 높은 CAGR과 Sharpe를 기록했다.
 
 ### 결론 2 — No-trade region의 추가적인 성과 개선은 입증되지 않았다
 
@@ -227,7 +228,7 @@ M0의 평균 one-way turnover는 27.07%였지만, M2(\(\eta=0.10\))는 2.68%였�
 
 ### 실무적 시사점
 
-현재 실험 결과만 놓고 보면, 복잡한 no-trade threshold를 추가하기보다 \(\eta=0.10\)과 같은 낮은 고정 partial-adjustment를 기본 기준선으로 유지하는 편이 합리적이다. 다만 이는 과거 표본에 대한 실험 결과이지 미래 성과의 보장이 아니다. 실제 적용 전에는 다른 목표 비중 생성 방식, 더 다양한 시장 구간, 세금·스프레드·최소 주문 단위 등을 포함한 추가 검증이 필요하다.
+현재 실험 결과만 놓고 보면, 복잡한 no-trade threshold를 추가하기보다 `eta=0.10`과 같은 낮은 고정 partial-adjustment를 기본 기준선으로 유지하는 편이 합리적이다. 다만 이는 과거 표본에 대한 실험 결과이지 미래 성과의 보장이 아니다. 실제 적용 전에는 다른 목표 비중 생성 방식, 더 다양한 시장 구간, 세금·스프레드·최소 주문 단위 등을 포함한 추가 검증이 필요하다.
 
 ---
 
@@ -236,7 +237,7 @@ M0의 평균 one-way turnover는 27.07%였지만, M2(\(\eta=0.10\))는 2.68%였�
 1. **목표 비중 경로 의존성**: Experiment 09는 Experiment 06의 공통 목표 비중을 입력으로 사용한다. 다른 최적화 엔진이나 자산군에서도 같은 결과가 나오는지는 확인되지 않았다.
 2. **거래비용 모형의 단순화**: bps 기반 비용은 실제 bid-ask spread, 시장충격, 주문 크기, 유동성, 세금 및 환전 비용을 완전히 반영하지 않는다.
 3. **OOS turnover mismatch**: 학습 구간에서 turnover를 맞춰도 OOS turnover는 달라질 수 있다. 다음 단계에서는 OOS turnover를 더 엄격히 통제하는 설계나 비용-성과 곡선 비교가 유용하다.
-4. **임계값의 경제적 의미**: \(\delta\)는 목표 비중과 현재 비중의 잔여 총변동거리 기준이다. 이를 주문 금액, 최소 주문 단위 또는 자산별 유동성에 연계하는 것은 별도 연구가 필요하다.
+4. **임계값의 경제적 의미**: `delta`는 목표 비중과 현재 비중의 잔여 총변동거리 기준이다. 이를 주문 금액, 최소 주문 단위 또는 자산별 유동성에 연계하는 것은 별도 연구가 필요하다.
 5. **표본 외 일반화**: 24개 walk-forward fold를 사용했지만, 하나의 자산 universe와 하나의 목표 비중 생성 절차에 기반한다. 다른 universe와 기간에서 재현성을 확인해야 한다.
 
 후속 실험은 낮은 고정 eta를 강한 기준선으로 유지하고, no-trade region이 실제 주문 제약이나 자산별 거래비용이 존재하는 상황에서 추가 가치를 제공하는지 검증하는 방향이 적절하다.
@@ -314,7 +315,7 @@ Experiment 05 결과는 `umix_exp05_results/`에 생성된다. 이 실행은 Exp
 
 이번 연구에서 중요한 발견은 리밸런싱을 덜 하는 것 자체보다 **어떤 규칙으로 거래를 줄였는지, 그리고 그 효과가 거래량을 통제한 비교에서도 남는지**를 구분해야 한다는 점이다.
 
-Experiment 09에서는 낮은 고정 partial-adjustment(\(\eta=0.10\))가 full adjustment보다 거래량을 크게 낮췄고, OOS CAGR과 Sharpe도 더 높았다. 반면 학습 구간에서 turnover를 맞춘 no-trade region은 OOS에서 더 높은 turnover를 기록했으며, CAGR과 Sharpe 모두 M2를 넘지 못했다. Paired bootstrap의 신뢰구간도 0을 포함했다.
+Experiment 09에서는 낮은 고정 partial-adjustment(`eta=0.10`)가 full adjustment보다 거래량을 크게 낮췄고, OOS CAGR과 Sharpe도 더 높았다. 반면 학습 구간에서 turnover를 맞춘 no-trade region은 OOS에서 더 높은 turnover를 기록했으며, CAGR과 Sharpe 모두 M2를 넘지 못했다. Paired bootstrap의 신뢰구간도 0을 포함했다.
 
 따라서 현재까지의 증거는 **단순한 저강도 partial adjustment를 우선 기준선으로 삼고, no-trade region의 추가 가치는 실제 거래 제약을 반영한 후속 실험에서 다시 검증해야 한다**는 결론을 지지한다.
 
@@ -322,6 +323,7 @@ Experiment 09에서는 낮은 고정 partial-adjustment(\(\eta=0.10\))가 full a
 ## 연구 범위 및 실행 파일
 
 - `umix_experiment_05.py`: UMIX 목표 비중 생성 및 관성 모델 비교. 프로젝트 대표 모델은 `M7_Exp09_M2_Fixed_eta_0.10`이다.
+- `umix_experiment_09_revised.py`: Experiment 06 공통 목표 비중 경로에 대한 M0–M4 실행 정책 비교 및 walk-forward 검증.
 - `UMIX_README.md`: 연구 설계, 실험 결과 및 해석.
 
 이 연구 프로젝트는 백테스트와 분석 산출물을 생성한다. 실제 증권 계좌 주문을 제출하는 기능은 포함하지 않는다.
