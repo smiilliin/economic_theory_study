@@ -1,0 +1,4 @@
+comparison,observed_difference,ci_2_5,ci_97_5,bootstrap_probability_difference_lt_zero,bootstrap_repetitions,block_length_weeks,paired_weeks
+M7_minus_M6_mean_weekly_turnover,-0.004575892689947494,-0.005888228292701237,-0.003327233832795075,1.0,5000,10,309
+M7_minus_M6_mean_weekly_turnover,-0.004575892689947494,-0.006009645857587024,-0.003121594249555013,1.0,5000,20,309
+M7_minus_M6_mean_weekly_turnover,-0.004575892689947494,-0.006147261520089735,-0.0028469281776653836,1.0,5000,40,309
