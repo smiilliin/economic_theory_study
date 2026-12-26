@@ -1,0 +1,37 @@
+[project]
+name = "ou-hjb"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Lee Ji Hwan", email = "smiilliin00@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "arch>=9.0.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "torch>=2.6.0",
+    "yfinance>=1.9.0",
+]
+
+[project.scripts]
+main0 = "ou_hjb.main0:main"
+main1 = "ou_hjb.main1:main"
+main2 = "ou_hjb.main2:main"
+main3 = "ou_hjb.main3:main"
+main4 = "ou_hjb.main4:main"
+main5 = "ou_hjb.main5:main"
+main6 = "ou_hjb.main6:main"
+main7 = "ou_hjb.main7:main"
+main8 = "ou_hjb.main8:main"
+main8-portfolio = "ou_hjb.main8_portfolio:main"
+main8-boxx = "ou_hjb.main8_boxx:main"
+main9 = "ou_hjb.main9:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
