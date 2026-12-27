@@ -114,3 +114,5 @@ main5는 현재 코드에서 패키지 내부 `src/ou_hjb/results/main5/`를 사
 - yfinance: 역사적 가격 데이터 수집
 
 실거래 주문 기능은 포함하지 않습니다.
+
+uv run main9 --tickers V KO TMO MMM LIN --initial-weights 0.20 0.20 0.10 0.15 0.15 --include-boxx

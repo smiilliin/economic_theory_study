@@ -1,4 +1,7 @@
 /results/
 /.venv/
 /tests/
+!/tests/
+/tests/*
+!/tests/test_main12.py
 __pycache__/
