@@ -1,0 +1,25 @@
+[project]
+name = "garch-entropy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Lee Ji Hwan", email = "smiilliin00@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "arch>=9.0.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.6.0",
+    "pandas>=3.1.2",
+    "scipy>=1.18.1",
+    "yfinance>=1.9.0",
+]
+
+[project.scripts]
+main0 = "garch_entropy.main0:main"
+main1 = "garch_entropy.main1:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

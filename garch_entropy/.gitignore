@@ -1,0 +1,14 @@
+# Private credentials and research data
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/research_results*/
+/_archive/
+/density_and_kernel.csv
+/density_comparison.png
+/option_fit.csv
+/option_fit.png
+/pricing_kernel.png
